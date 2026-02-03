@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>777 Slot Game</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#000;
+    color:#fff;
+    text-align:center;
+}
+
+/* -------- HOME SCREEN -------- */
+#home{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    background:radial-gradient(circle,#2b0040,#000);
+}
+
+#startBtn{
+    padding:18px 40px;
+    font-size:24px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#ffcc00,#ff6600);
+    color:#000;
+    font-weight:bold;
+}
+
+/* -------- GAME SCREEN -------- */
+#game{
+    display:none;
+    padding:15px;
+}
+
+.header{
+    font-size:20px;
+    margin-bottom:10px;
+    color:#ffcc00;
+}
+
+.slot{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:20px 0;
+}
+
+.reel{
+    width:90px;
+    height:90px;
+    border:4px solid #ffcc00;
+    border-radius:10px;
+    background:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+}
+
+#spinBtn{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00ffcc,#0099ff);
+    color:#000;
+    font-weight:bold;
+}
+
+#result{
+    margin-top:15px;
+    font-size:22px;
+    min-height:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home">
+    <h1>🎰 777 SLOT GAME</h1>
+    <button id="startBtn">START GAME</button>
+</div>
+
+<!-- GAME -->
+<div id="game">
+    <div class="header">YOUR CLASSIC CASINO NIGHT</div>
+
+    <div class="slot">
+        <div class="reel" id="r1">🍒</div>
+        <div class="reel" id="r2">🍋</div>
+        <div class="reel" id="r3">🍇</div>
+    </div>
+
+    <button id="spinBtn">SPIN</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const symbols = ["🍒","🍋","🍇","🍉","🍊","7️⃣","🔔","BAR"];
+
+const home = document.getElementById("home");
+const game = document.getElementById("game");
+
+const r1 = document.getElementById("r1");
+const r2 = document.getElementById("r2");
+const r3 = document.getElementById("r3");
+const result = document.getElementById("result");
+
+document.getElementById("startBtn").onclick = () => {
+    home.style.display="none";
+    game.style.display="block";
+};
+
+document.getElementById("spinBtn").onclick = () => {
+    result.innerText = "";
+    let spins = 15;
+
+    const interval = setInterval(()=>{
+        r1.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+        r2.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+        r3.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+        spins--;
+        if(spins<=0){
+            clearInterval(interval);
+            checkWin();
+        }
+    },100);
+};
+
+function checkWin(){
+    if(r1.innerText === r2.innerText && r2.innerText === r3.innerText){
+        result.innerText = "🎉 YOU WIN!";
+        result.style.color = "#00ff00";
+    }else{
+        result.innerText = "❌ TRY AGAIN";
+        result.style.color = "#ff3333";
+    }
+}
+</script>
+
+</body>
+</html>
